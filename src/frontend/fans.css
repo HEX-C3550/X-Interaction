@@ -1,0 +1,90 @@
+.fansView {
+  --fan-tint: color-mix(in srgb,var(--brand) 8%,var(--panel));
+  --fan-soft: color-mix(in srgb,var(--bg) 60%,var(--panel));
+}
+.fansView main {padding-top:16px}
+.fansView h1 {margin-block:0;font-size:23px}
+.fansView header {margin-bottom:12px}
+.fansView :is(#rosterStatus,.fanList) :is(input,select,button) {
+  margin:0;padding:6px 10px;font-size:13px;border-radius:7px;line-height:20px
+}
+.fansView :is(button,input,select):focus-visible {outline:2px solid var(--brand);outline-offset:2px}
+.fanLine,.fanLine .push,.fanScopes {
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap
+}
+.fanLine .push {margin-left:auto}
+#reviewProgress [data-op=dismissReview] {float:right;margin:0;padding:0 6px;border:0;color:var(--muted)}
+.fansView .fanList table th button[data-op=facet] {padding:0 4px;margin-left:4px;line-height:20px;border:0;background:transparent;color:var(--muted)}
+.fansView .fanList table th button[data-op=facet][aria-pressed=true] {background:var(--fan-tint);color:var(--brand)}
+.fansView #rosterStatus {margin-bottom:10px;font-size:13px;color:var(--muted)}
+.syncBrief strong {font-weight:600;color:var(--ink)}
+.syncBrief strong::before {content:"";display:inline-block;width:7px;height:7px;margin:0 7px 2px 0;background:var(--brand);border-radius:50%}
+.syncBrief span {font-variant-numeric:tabular-nums}
+.fansView .syncBrief button,.fansView #csv,.fansView #json,.fansView .fanActions [data-op=createGroup] {background:none;border-color:transparent;color:var(--brand)}
+.fansView .syncBrief button:hover,.fansView #csv:hover,.fansView #json:hover,.fansView .fanActions [data-op=createGroup]:hover {background:var(--fan-tint)}
+#syncExtra {margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.fanExtra {padding:12px 16px;background:var(--fan-soft);border-top:1px solid var(--line)}
+.fanExtra p {margin:8px 0 0}
+.fanExtra small {color:var(--muted);font-size:13px}
+.fansView [data-op=group] {background:var(--brand);border-color:var(--brand);color:var(--panel);padding-inline:18px}
+.fansView #notice:empty,#socialState:empty {display:none}
+.fansView #notice,.fansView #reviewProgress {margin:8px 0;font-size:13px}
+.fansView #reviewProgress {padding:8px 12px;border-radius:8px}
+.fanList {background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fanScopes {gap:4px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.fansView .fanScopes [data-op=scope] {border:0;background:none;color:var(--muted);font-weight:500;white-space:nowrap}
+.fanScopes span {font-size:12px;margin-left:2px;font-variant-numeric:tabular-nums}
+.fansView .fanScopes [data-op=scope]:hover {background:var(--fan-soft);color:var(--brand)}
+.fansView .fanScopes [aria-pressed=true][data-op=scope] {background:var(--brand);color:var(--panel);font-weight:600}
+.fansView .fanActions [data-op=clearSelection] {color:var(--muted);border:0;background:transparent}
+.fansView .fanActions {padding:12px 16px;font-size:13px;row-gap:20px}
+.fanGrouping label {white-space:nowrap}
+.fanGrouping select {max-width:min(165px,48vw)}
+#socialState {margin:0;padding:0 16px 12px;font-size:13px}
+.fanList .scroll {margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.fanList table {font-size:13px}
+.fanList th {background:var(--fan-soft);font-weight:600;color:var(--muted)}
+.fanList td,.fanList th {padding:9px 12px}
+.fanList tbody tr:last-child td {border-bottom:none}
+.fanList tbody tr {cursor:pointer}
+.fanList tbody tr:hover:not(:has(input:checked)) {background:var(--fan-soft)}
+.fanList tr:has(input:checked) {background:var(--fan-tint)}
+.fansView .fanList table button {padding:2px 4px}
+.fansView .fanList table input[type=checkbox] {margin-right:8px;vertical-align:middle;width:15px;height:15px;cursor:pointer}
+.fanList td:nth-child(3) {white-space:normal;overflow-wrap:anywhere;min-width:96px;max-width:195px}
+.relationMark {color:var(--muted)}
+.relationMark[data-active=yes] {color:var(--brand);font-weight:600}
+.fanList td:first-child {white-space:nowrap}
+@media (max-width:1100px){
+  .fansView main {padding-inline:14px}
+}
+@media (max-width:950px){
+  .fansView .fanScopes {flex-wrap:nowrap;overflow-x:auto;padding:8px}
+}
+@media (max-width:650px){
+  .fansView header {gap:6px}
+  .fansView #state {order:3;flex-basis:100%;font-size:12px}
+  .fanLine .push {margin-left:0}
+  .fansView #rosterStatus {margin-bottom:6px}
+  .fansView .syncBrief {gap:4px}
+  .fansView .fanLine .push {gap:4px}
+  .fanLine.fanActions {padding:10px}
+  .fansView .fanList :is(button,select) {padding-inline:7px}
+  .fanExtra select {max-width:100%}
+}
+
+.candidateInfo {color:var(--muted);padding:10px 14px 0;font-size:13px}
+.fanActions .relationActions {margin-left:44px;padding-left:52px;border-left:1px solid var(--line)}
+@media(min-width:1101px) and (max-width:1360px){
+  .fansView #content .fanActions :is(button,select) {padding-inline:5px}
+  .fansView .fanActions,.fansView .fanGrouping {column-gap:5px}
+}
+.fansView .relationActions button:enabled {color:#a53624;border-color:#e2bdb5;background:#fff5f2}
+.fansView .relationActions button:enabled:hover {background:#ffe5de}
+@media(max-width:750px){
+  .fanActions .relationActions {width:100%;margin:12px 0 0;border:0;border-top:1px solid var(--line);padding:20px 0 0}
+}
+.fanActions #selection {padding-inline:6px;border-right:1px solid var(--line)}
+.fansView .fanActions button:disabled {opacity:.5;cursor:not-allowed}
+#detail details:has(#reviewLimit) {margin:10px 0;color:var(--muted)}
+#detail details:has(#reviewLimit) summary {cursor:pointer}

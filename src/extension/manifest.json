@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "X 本地互动观察",
+  "version": "5.9.0",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://pbs.twimg.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*"],
+      "js": ["relations.js", "card-link.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "parser.js",
+        "likes.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

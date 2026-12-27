@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{width:260px;padding:12px;background:#102234;color:#def;font:14px system-ui}input,button{padding:9px;margin:6px 0}a{color:turquoise}</style>
+<h3>@xlocal_owner · X 互动分析 · 5.9.0</h3><a href="http://127.0.0.1:8765/" target="_blank">打开看板 → 系统设置</a>
+<p><label><input id="autoNotifications" type="checkbox" disabled>发现未读角标时自动采集通知</label></p>
+<p>后台打开通知页可能让 X 将通知标为已读。只记录可确认的互动。</p>
+<small id="notificationStatus"></small>
+<p><label><input id="autoFresh" type="checkbox" disabled>后台同步我的喜欢、新帖和点赞名单</label></p>
+<small id="freshStatus"></small><p>约每 10 分钟检查近期帖子和我的喜欢首屏。仅使用网页，不调用付费 API。</p>
+<p>粘贴配对码，首次配对后刷新 X 页面</p><input type=password placeholder="本机配对码"><button>配对</button><div></div><script src="popup.js"></script>

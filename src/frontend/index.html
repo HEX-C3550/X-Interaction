@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>X 互动分析 · 5.13.0</title><link rel=stylesheet href="style.css"><link rel=stylesheet href="fans.css">
+<aside><h2>◈ 互动分析 <small>5.13.0</small></h2><p>@XLOCAL_OWNER</p><nav></nav></aside>
+<main><header><h1></h1><span id=state>连接中</span><button id=theme>◐ 明暗</button></header>
+<div id="facetMenu" popover="auto"></div>
+<div id=rosterStatus hidden></div>
+<div id=viewTabs role=group aria-label="页面视图" hidden></div>
+<section id=filters>
+<input id=q placeholder="账号、昵称、ID 或备注"><span id=periodPicker class=periodBar>
+<label for=range>统计时段</label><select id=range><option value="">全部时间</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="60">近 60 天</option><option value="90">近 90 天</option><option value="custom" disabled>自定义</option></select>
+<span id=dates class=datePair><input aria-label="开始日期" type=date id=start> 至 <input aria-label="结束日期" type=date id=end></span>
+<span id=dateHint>点日历改日期，再点查询</span></span>
+<label id=monthFilter class=periodBar hidden>对比月份 <input type=month id=month min="2007-01"></label>
+<button id=apply>查询</button>
+<select id=group></select><label><input id=fan type=checkbox>仅当前粉丝</label>
+<div id=conversationFilters hidden>
+  <select id=chainMode aria-label="对话视图"><option value=conversations>多轮对话</option><option value=chains>原三段回复链</option></select>
+  <span id=roundFilters>
+    <label>发起方 <select id=starter><option value="">全部</option><option value=me>我主动</option><option value=other>对方主动</option><option value=unknown>待核实</option></select></label>
+    <label>最后未见回复 <select id=pending><option value="">双方不限</option><option value=me>我未接着回</option><option value=other>对方未接着回</option></select></label>
+    <label>连续往来 <select id=min_rounds><option value=0>含单次回复</option><option value=1 selected>至少 1 轮</option><option value=2>至少 2 轮</option><option value=3>至少 3 轮</option><option value=5>至少 5 轮</option><option value=10>至少 10 轮</option></select></label>
+  </span>
+</div>
+<button id=csv>CSV</button><button id=json>JSON</button>
+</section>
+<div id=reviewProgress class=panel hidden aria-live=polite></div><p id=notice></p><div id=content></div></main>
+<dialog><form method=dialog><button>关闭 ×</button></form><div id=detail></div></dialog><script src="monthly.js"></script><script src="paid.js"></script><script src="progress.js"></script><script src="unfollow.js"></script><script src="app.js"></script></html>
