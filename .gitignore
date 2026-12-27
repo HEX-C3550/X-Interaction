@@ -3,6 +3,7 @@
 /local/
 /.venv/
 !/.gitignore
+!/.gitattributes
 !/LICENSE
 !/README.md
 !/backup.bat
@@ -10,6 +11,7 @@
 !/diagnose.bat
 !/install.bat
 !/launcher.py
+!/macos.sh
 !/requirements.txt
 !/sources.txt
 !/src/backend/__init__.py

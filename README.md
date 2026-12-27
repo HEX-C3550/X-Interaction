@@ -1,16 +1,52 @@
-# X 互动分析 · Windows 本地版
+# X 互动分析 · Windows / macOS 本地版
 
 面向单个 X 账号，在本机分析个人存档、点赞与回复记录。数据保存在本机 SQLite。与 X 公司无隶属关系。
 
+## 安装与启动
+
+从 GitHub 的 Code → Download ZIP 下载并完整解压，或使用 Git 克隆。请将项目放在有写权限的私人目录，避开公共共享目录和自动同步盘。首次安装需要联网。按系统选择 [macOS](#macos) 或 [Windows](#windows)。
+
+### macOS
+
+1. 从 [Python 官网](https://www.python.org/downloads/macos/) 安装 Python 3.12 的 macOS 64-bit universal2 安装包，适用于 Apple 芯片和 Intel Mac。安装后重新打开「终端」。
+2. 在终端输入 `cd `（末尾留一个空格），将解压后含有 `macos.sh` 的文件夹拖进终端，按回车。后续命令都在这个目录运行。
+3. 首次使用依次执行以下命令。第一行应显示 Python 3.12.x。安装脚本在项目内创建独立的 `.venv`，无需 sudo 或手动激活环境。
+
+```bash
+python3.12 --version
+bash macos.sh install
+bash macos.sh start
+```
+
+**以后启动**只需进入项目目录，运行 `bash macos.sh start`。保持终端窗口打开。退出时在该窗口按 Control+C，或在另一个终端进入同一目录后运行 `bash macos.sh stop`。
+
+- 提示找不到 `python3.12` 时，确认已安装 3.12 并重开终端。提示找不到 `macos.sh` 时，用 `ls` 检查当前文件夹。
+- 换电脑或移动项目后，如虚拟环境失效，请退出程序，仅将 `.venv` 移到别处，重新执行安装命令。保留 `local/`，其中有账号和数据库。
+- 如需网页功能，将 Google Chrome 安装到「应用程序」。只分析存档无需安装 Chrome。
+
+### Windows
+
+在 Windows 11 上安装 64 位 Python 3.12。首次运行 `install.bat` 安装依赖，以后双击 `start.bat` 启动，运行 `stop.bat` 退出。
+
 ## 从个人存档开始
 
-1. 在 Windows 11 上安装 64 位 Python 3.12，解压整个项目到你有写权限的私人目录。不要放在公共共享目录或自动同步盘。首次运行 install.bat，联网安装依赖。
-2. 运行 start.bat，输入本人的 X 用户名，例如 @your_name，核对后输入 YES。无需提供密码。浏览器将打开 [本机看板](http://127.0.0.1:8765/)。同一时间只能运行一个实例。
+1. 首次启动时输入本人的 X 用户名，例如 @your_name，核对后输入 `YES`。无需提供密码。
+2. 浏览器将打开 [本机看板](http://127.0.0.1:8765/)。若没有自动打开，点击链接或手动访问 `http://127.0.0.1:8765/`。同一时间只能运行一个实例。
 3. 按 [X 官方说明](https://help.x.com/en/managing-your-account/how-to-download-your-x-archive) 下载自己的存档并解压。在「数据导入」粘贴包含 data 的存档根目录。保留原始 account.js 供核对，单独导入的名单或分卷也需要在同一目录保留此文件。只使用你本人从 X 下载的存档。
 4. 从「社交关系图 → 我主动互动」开始。可以在「点赞分析 → 我赞别人」中使用「匹配存档作者」补齐部分作者。存档通常不含完整的收到的点赞人和回复，空白不代表没有互动。双向图只显示双方都存在点赞或回复记录的账号。
-5. 退出时运行 stop.bat。check.bat 检查数据库，backup.bat 创建本地快照，diagnose.bat 打印本机状态。查看命令输出时可从终端运行。
 
 默认暂停采集。导入和离线分析不需要 X API、扩展或 Chrome 登录。程序读取受支持的账户、个人资料、帖子、点赞、关注者与关注列表文件，不导入私信。请预留导入与数据库快照所需的磁盘空间。
+
+## 常用命令
+
+| 操作 | macOS 终端 | Windows |
+|---|---|---|
+| 安装或更新依赖 | `bash macos.sh install` | `install.bat` |
+| 启动看板 | `bash macos.sh start` | `start.bat` |
+| 停止服务 | `bash macos.sh stop` | `stop.bat` |
+| 检查数据库 | `bash macos.sh check` | `check.bat` |
+| 创建本地快照 | `bash macos.sh backup` | `backup.bat` |
+| 查看本机状态 | `bash macos.sh diagnose` | `diagnose.bat` |
 
 ## 联网功能和风险
 
@@ -28,6 +64,13 @@ local/ 包含账号、配对码、数据库、备份、日志、运行副本及�
 ## 开发与本地测试
 
 修改 src 目录的源文件。sources.txt 是运行文件列表。新增文件还需同步检查 .gitignore。源码中的 xlocal_owner 和 XLOCAL_OWNER 是启动时替换的账号占位符。启动脚本仅生成本地副本，不会将用户名写回源码。测试使用模拟资料和临时数据库。
+
+macOS
+
+    .venv/bin/python -X utf8 test_public.py
+    .venv/bin/python -X utf8 -m unittest discover -s src/tests -t src
+
+Windows
 
     .venv\Scripts\python -X utf8 test_public.py
     .venv\Scripts\python -X utf8 -m unittest discover -s src/tests -t src
